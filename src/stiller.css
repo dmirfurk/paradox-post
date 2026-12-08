@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@theme {
+  --font-baslik: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-govde: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mektup: "Courier Prime", "Courier New", monospace;
+
+  --color-gok: #dde6ee;
+  --color-kagit: #fdfdfb;
+  --color-saman: #e3cca5;
+  --color-saman-koyu: #cdb083;
+  --color-lacivert: #1c2a4d;
+  --color-lacivert-soluk: #4a5878;
+  --color-kirmizi: #c2362c;
+  --color-kirmizi-koyu: #a32a21;
+  --color-pirinc: #b8892a;
+  --color-cimen: #4fae9c;
+
+  /* evren pullarinin renkleri */
+  --color-elektrik: #2459d6;
+  --color-yosun: #477a32;
+  --color-kul: #9b4a3e;
+  --color-mor: #6b4bb0;
+
+  --shadow-zarf: 0 1px 0 rgb(28 42 77 / 0.1), 0 12px 26px -16px rgb(28 42 77 / 0.6);
+  --shadow-sayfa: 0 2px 0 rgb(28 42 77 / 0.06), 0 22px 44px -26px rgb(28 42 77 / 0.6);
+
+  /* hareketler */
+  --animate-kapak-acilis: kapak-acilis 0.5s forwards;
+  --animate-kagit-yukselis: kagit-yukselis 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) 0.4s both;
+  --animate-mektup-giris: mektup-giris 0.35s ease-out both;
+  --animate-damga-basis: damga-basis 0.55s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  --animate-kase-basis: kase-basis 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-zarf-bekleme: zarf-bekleme 4s ease-in-out infinite;
+  --animate-kapak-aralanma: kapak-aralanma 4s ease-in-out infinite;
+  --animate-muhur-nabzi: muhur-nabzi 4s ease-out infinite;
+
+  @keyframes zarf-bekleme {
+    0%,
+    56%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    28% {
+      transform: translateY(-6px) rotate(0deg);
+    }
+    62% {
+      transform: translateY(-5px) rotate(-1.4deg);
+    }
+    68% {
+      transform: translateY(-2px) rotate(1.1deg);
+    }
+    74% {
+      transform: translateY(-3px) rotate(-0.6deg);
+    }
+    82% {
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+
+  @keyframes kapak-aralanma {
+    0%,
+    58%,
+    100% {
+      transform: rotateX(0deg);
+    }
+    66% {
+      transform: rotateX(30deg);
+    }
+    72% {
+      transform: rotateX(12deg);
+    }
+    77% {
+      transform: rotateX(22deg);
+    }
+    88% {
+      transform: rotateX(0deg);
+    }
+  }
+
+  @keyframes muhur-nabzi {
+    0%,
+    60% {
+      box-shadow:
+        inset 0 0 0 3px rgb(0 0 0 / 0.12),
+        0 2px 4px rgb(28 42 77 / 0.35),
+        0 0 0 0 rgb(194 54 44 / 0.5);
+    }
+    95%,
+    100% {
+      box-shadow:
+        inset 0 0 0 3px rgb(0 0 0 / 0.12),
+        0 2px 4px rgb(28 42 77 / 0.35),
+        0 0 0 18px rgb(194 54 44 / 0);
+    }
+  }
+
+  /* kapak 90 dereceyi gecince mektubun arkasina gecer */
+  @keyframes kapak-acilis {
+    0% {
+      transform: rotateX(0deg);
+      z-index: 30;
+      animation-timing-function: ease-in;
+    }
+    49% {
+      z-index: 30;
+    }
+    50% {
+      transform: rotateX(90deg);
+      z-index: 5;
+      animation-timing-function: ease-out;
+    }
+    100% {
+      transform: rotateX(180deg);
+      z-index: 5;
+    }
+  }
+
+  @keyframes kagit-yukselis {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-58%);
+    }
+  }
+
+  @keyframes mektup-giris {
+    0% {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes damga-basis {
+    0% {
+      opacity: 0;
+      transform: scale(1.7) rotate(-32deg);
+    }
+    100% {
+      opacity: 0.85;
+      transform: scale(1) rotate(-12deg);
+    }
+  }
+
+  @keyframes kase-basis {
+    0% {
+      opacity: 0;
+      transform: scale(1.7);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-dvh bg-gok font-govde text-base text-lacivert antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lacivert);
+    outline-offset: 3px;
+  }
+
+  .koyu-zemin :focus-visible {
+    outline-color: var(--color-kagit);
+  }
+
+  ::selection {
+    background: rgb(194 54 44 / 0.2);
+  }
+}
+
+@layer components {
+  .baslik-1 {
+    @apply font-baslik text-[clamp(2.1rem,4.6vw,3.4rem)] leading-[1.04] font-extrabold tracking-[-0.015em] text-lacivert font-stretch-expanded;
+  }
+
+  .baslik-2 {
+    @apply font-baslik text-[clamp(1.45rem,2.6vw,1.95rem)] leading-tight font-extrabold text-lacivert font-stretch-semi-expanded;
+  }
+
+  .baslik-3 {
+    @apply font-baslik text-xl leading-snug font-bold text-lacivert font-stretch-semi-expanded;
+  }
+
+  /* dugmeler */
+  .dugme {
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-4 py-2.5 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .dugme-ana {
+    @apply bg-lacivert text-white hover:bg-[#2b3d6b];
+  }
+
+  .dugme-cizgili {
+    @apply border-[1.5px] border-lacivert text-lacivert hover:bg-lacivert hover:text-white;
+  }
+
+  .dugme-tehlike {
+    @apply border-[1.5px] border-kirmizi-koyu text-kirmizi-koyu hover:bg-kirmizi-koyu hover:text-white;
+  }
+
+  .dugme-tehlike-dolu {
+    @apply bg-kirmizi text-white hover:bg-kirmizi-koyu;
+  }
+
+  .dugme-kucuk {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .metin-baglanti {
+    @apply font-semibold text-lacivert underline decoration-lacivert/35 decoration-2 underline-offset-4 hover:decoration-kirmizi;
+  }
+
+  /* posta formu kutusu */
+  .form-kutusu {
+    @apply block rounded-[2px] border-[1.5px] border-lacivert/30 bg-kagit px-3 pt-2 pb-1.5 transition-colors focus-within:border-lacivert focus-within:ring-2 focus-within:ring-lacivert/15 data-[gecersiz=true]:border-kirmizi-koyu;
+  }
+
+  .form-girdisi {
+    @apply w-full bg-transparent py-1 text-base text-lacivert outline-none placeholder:text-lacivert-soluk/45;
+  }
+
+  /* ucak postasi */
+  .ucak-postasi {
+    background-color: var(--color-kagit);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-kirmizi) 0 11px,
+      transparent 11px 18px,
+      var(--color-lacivert) 18px 29px,
+      transparent 29px 36px
+    );
+  }
+
+  /* mektup kagidi */
+  .mektup-kagidi {
+    background-color: var(--color-kagit);
+    color: var(--color-lacivert);
+  }
+
+  /* satir cizgili kagit */
+  .cizgili {
+    line-height: 34px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 33px,
+      rgb(28 42 77 / 0.1) 33px 34px
+    );
+    background-position: 0 -5px;
+  }
+
+  /* tirtikli pul kenari */
+  .pul-tirtik {
+    --tirtik: 12px;
+    --delik: 3.2px;
+    padding: calc(var(--tirtik) / 2);
+    background-color: var(--color-kagit);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      radial-gradient(circle, #0000 var(--delik), #000 calc(var(--delik) + 0.5px)) calc(var(--tirtik) / -2)
+        calc(var(--tirtik) / -2) / var(--tirtik) var(--tirtik) round;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      radial-gradient(circle, #0000 var(--delik), #000 calc(var(--delik) + 0.5px)) calc(var(--tirtik) / -2)
+        calc(var(--tirtik) / -2) / var(--tirtik) var(--tirtik) round;
+  }
+
+  .pul-tirtik-kucuk {
+    --tirtik: 8px;
+    --delik: 2.1px;
+  }
+
+  /* gonderene iade, adres bulunamadi */
+  .kase {
+    @apply inline-block shrink-0 -rotate-6 border-[3px] border-double border-kirmizi-koyu px-3 py-1.5 font-baslik text-sm font-extrabold tracking-[0.06em] text-kirmizi-koyu uppercase font-stretch-expanded;
+    mix-blend-mode: multiply;
+  }
+}
